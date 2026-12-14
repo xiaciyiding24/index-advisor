@@ -1,0 +1,18 @@
+# ── 核心（必需）──────────────────────────
+pandas>=2.0        # 数据处理
+numpy>=1.24        # 数值计算
+requests>=2.28     # 东财直连兜底
+PyYAML>=6.0        # 配置解析
+
+# ── 行情数据（必需）────────────────────────
+akshare>=1.18      # 指数/ETF/场外基金/估值/成分权重 主数据源
+# mini-racer（py_mini_racer包）：akshare乐咕估值历史接口的JS运行时依赖，
+# 用 fetch_index_pe_history / fetch_index_pb_history 前需 pip install py_mini_racer
+
+# ── 报告四件套（可选，缺失时对应格式自动降级）──
+openpyxl>=3.1      # Excel
+python-docx>=1.1   # Word
+reportlab>=4.0     # PDF（自动注册系统中文字体）
+python-pptx>=1.0   # PPT
+matplotlib>=3.7    # 图表（Word/PDF/PPT内嵌）
+# HTML 报告零依赖（纯字符串模板）

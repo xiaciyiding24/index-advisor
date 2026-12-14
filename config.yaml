@@ -1,0 +1,78 @@
+# index-advisor 配置 — 全部阈值集中可调；用户可在 ~/.index-advisor/config.yaml 覆盖同名键
+data_source:
+  backend: akshare            # akshare(主，东财push2直连兜底) | demo(离线sample)
+  timeout_seconds: 30         # 单次网络调用硬超时（线程级）
+  max_retries: 3
+  retry_base_delay: 1.0
+  cache_ttl_minutes:
+    index_daily: 720          # 指数日K收盘后变动，半天足够
+    etf_daily: 720
+    index_valuation: 1440     # 中证官方估值日频
+    etf_spot: 5               # 实时快照5分钟
+    index_spot: 5
+    cons_weight: 43200        # 成分权重月度调样，30天
+    stock_fundamental: 43200
+    pe_history: 43200         # 乐咕月度全历史PE
+    pb_history: 43200
+    danjuan: 720              # 蛋卷估值快照
+    fund_list: 1440
+    fund_fees: 10080
+    etf_nav: 720              # ETF场内净值日频
+    fund_nav: 720             # 场外基金净值日频
+    bond_yield: 720
+    etf_basics: 43200         # ETF官方概况回解（跟踪指数/公司/成立日）
+    secid_probe: 43200        # 指数代码secid前缀探测结果
+universe:
+  categories: [宽基, 行业, 主题, 策略, 风格, 跨境, 港股, 商品, 债券]
+valuation:
+  percentile_windows_years: [3, 5, 10, 0]   # 0=全历史
+  tiers:                                    # 估值五档（分位→档位）
+    - {max: 10,  label: 极度低估}
+    - {max: 30,  label: 低估}
+    - {max: 70,  label: 合理}
+    - {max: 90,  label: 高估}
+    - {max: 101, label: 极度高估}
+  erp_benchmark_yield: 1.0    # 股债性价比分母：10年国债收益率
+expected_return:
+  scenarios:                  # 目标PE取历史分位
+    optimistic: 0.75
+    neutral: 0.50
+    pessimistic: 0.25
+  horizons_years: [1, 3, 5]
+  growth_lookback_years: 5    # 盈利增速历史中枢回看
+montecarlo:
+  paths: 10000
+  block_size: 20              # 块Bootstrap块长（保留短期自相关）
+  seed: 42
+backtest:
+  dca_monthly_amount: 1000    # 定投回测每月金额
+  rebalance_band: 0.05        # 再平衡偏离带
+etf_selection:
+  weights: {tracking: 0.35, fee: 0.25, scale: 0.25, liquidity: 0.15}
+  min_scale_yi: 2.0           # 规模下限（亿），防清盘
+  min_daily_amount_wan: 1000  # 日均成交额下限（万元）
+  tracking_error_good: 0.02   # 年化跟踪误差2%内算优秀
+premium:
+  warn_pct: 0.5               # 折溢价预警（%）
+  danger_pct: 2.0
+quality:
+  top_n_weights: 20           # 成份股质量采样前N大权重
+  min_weight_sum: 0.4         # 前N权重合计低于此值时提示覆盖不足
+portfolio:
+  core_default: "000300"
+  core_max_weight: 0.7
+  single_satellite_max: 0.2
+  max_positions: 8
+dca_tiers:                   # 估值分位→定投档位（系数×基准金额）
+  - {max: 10,  multiple: 2.0, action: "双倍定投"}
+  - {max: 30,  multiple: 1.5, action: "加码定投"}
+  - {max: 70,  multiple: 1.0, action: "正常定投"}
+  - {max: 90,  multiple: 0.5, action: "减半定投"}
+  - {max: 101, multiple: 0.0, action: "停止定投，持有观望"}
+take_profit:
+  percentile_exit: 90         # 分位超90触发分批止盈
+  tranches: [0.3, 0.3, 0.4]   # 三批止盈比例
+report:
+  formats: [md, xlsx, docx, html]
+kb:
+  default_note_types: [index_card, compare_note, plan_note, daily_digest]
