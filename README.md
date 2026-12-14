@@ -1,5 +1,17 @@
 # index-advisor 指数投资量化分析顾问 v1.2.0
 
+<a id="top"></a>
+
+![封面：指数投资 量化顾问 — Index Investment Quantitative Advisor](assets/cover.png)
+
+> **中文** · 264 个指数、1,644 只 ETF 与场外联接基金：估值分位、选基评分与核心卫星配置。
+>
+> **English** · Quantitative index-investing advisor covering 264 indices, 1,644 ETFs and feeder funds: valuation percentiles, ETF selection scores, core-satellite allocation and 42 MCP tools.
+
+**中文** · [English](#english)
+
+---
+
 覆盖国内全市场指数（宽基/行业/主题/策略/港股/跨境/债券/商品）、1644只场内ETF与
 场外联接基金的量化分析工具。像指数基金经理一样回答三个问题：
 
@@ -71,3 +83,5 @@ python -m pytest -q    # 199项
 ## English
 
 **Index-investing quant analysis — think like an index fund manager.** A catalog of 264 ETF-tracked indices across 9 major classes plus mainstream non-ETF indices; on-demand analysis of any index code; full-market coverage of indices, ETFs and feeder funds.
+
+<p align="right"><sub><a href="#top">↑ 中文 / Back to top</a></sub></p>
