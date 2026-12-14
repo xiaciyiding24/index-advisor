@@ -12,6 +12,19 @@
 
 ---
 
+<!-- quickstart:start -->
+## ⚡ 30 秒上手
+
+1. **让 Agent 自己装（推荐）**：把本仓库链接发给支持 `SKILL.md` 的 Agent（Claude Code / Codex / WorkBuddy 等），然后说：
+
+   > 帮我安装这个 Skill：https://github.com/xiaciyiding24/index-advisor。阅读 SKILL.md 后，用 index-advisor 比较沪深300与中证500的估值，并给我一个核心-卫星配置建议。
+
+2. **或者手动加载**：`git clone https://github.com/xiaciyiding24/index-advisor.git`，把仓库根目录（`SKILL.md` 所在处）放入你的 Agent Skills 目录。
+
+**环境**：Python · 依赖见 requirements.txt（含 akshare） · [English quick start ↓](#english) · [回到顶部 ↑](#top)
+<!-- quickstart:end -->
+
+---
 覆盖国内全市场指数（宽基/行业/主题/策略/港股/跨境/债券/商品）、1644只场内ETF与
 场外联接基金的量化分析工具。像指数基金经理一样回答三个问题：
 
