@@ -68,3 +68,6 @@ index-advisor/
 ```bash
 python -m pytest -q    # 199项
 ```
+## English
+
+**Index-investing quant analysis — think like an index fund manager.** A catalog of 264 ETF-tracked indices across 9 major classes plus mainstream non-ETF indices; on-demand analysis of any index code; full-market coverage of indices, ETFs and feeder funds.
