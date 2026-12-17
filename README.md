@@ -4,9 +4,9 @@
 
 ![封面：指数投资 量化顾问 — Index Investment Quantitative Advisor](assets/cover.png)
 
-> **中文** · 264 个指数、1,644 只 ETF 与场外联接基金：估值分位、选基评分与核心卫星配置。
+> **中文** · 指数投资量化分析：264 个指数、1,644 只 ETF 与场外联接基金，估值分位、选基评分与核心卫星配置
 >
-> **English** · Quantitative index-investing advisor covering 264 indices, 1,644 ETFs and feeder funds: valuation percentiles, ETF selection scores, core-satellite allocation and 42 MCP tools.
+> **English** · Index-investing quant advisor: 264 indices, 1,644 ETFs and feeder funds — valuation percentiles, fund-picking scores and core-satellite allocation
 
 **中文** · [English](#english)
 
