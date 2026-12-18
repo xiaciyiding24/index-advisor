@@ -114,3 +114,11 @@ python -m pytest -q    # 199项
 **Index-investing quant analysis — think like an index fund manager.** A catalog of 264 ETF-tracked indices across 9 major classes plus mainstream non-ETF indices; on-demand analysis of any index code; full-market coverage of indices, ETFs and feeder funds.
 
 <p align="right"><sub><a href="#top">↑ 中文 / Back to top</a></sub></p>
+
+---
+
+## License / 许可
+
+MIT License © 2026 xiaciyiding24 · 可自由使用、复制、修改、合并、发布、分发、再许可及销售，须保留版权与许可声明。见 [LICENSE](LICENSE)。
+
+<p align="right"><sub><a href="#top">↑ 中文 / Back to top</a></sub></p>

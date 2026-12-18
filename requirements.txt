@@ -16,3 +16,6 @@ reportlab>=4.0     # PDF（自动注册系统中文字体）
 python-pptx>=1.0   # PPT
 matplotlib>=3.7    # 图表（Word/PDF/PPT内嵌）
 # HTML 报告零依赖（纯字符串模板）
+
+# ── MCP 服务端（可选，python scripts/mcp_server.py 需要）──
+mcp>=1.0,<2        # MCP 协议服务端（Server.list_tools 为 mcp 1.x API）

@@ -9,6 +9,9 @@ description: "覆盖国内全市场指数（宽基/行业/主题/策略/红利/�
 tags: [指数投资, ETF, 联接基金, 量化分析, 估值分位, 预期收益率, Monte Carlo, 跟踪误差,
   偏离度, 折溢价, 选基评分, 基金公司, A类C类, 政策映射, 定投, 止盈, 回测, 核心卫星,
   投资方案, 股债性价比, 知识库, ima, dify, Obsidian, MCP, akshare, 东方财富]
+license: MIT
+author: "Skill of Me"
+allowed-tools: Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch
 ---
 
 # 指数投资量化分析顾问 index-advisor v1.1

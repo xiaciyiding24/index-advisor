@@ -20,7 +20,10 @@ if _SCRIPTS not in sys.path:
 
 from mcp.server import Server
 from mcp.server.stdio import stdio_server
-from mcp.shared.exceptions import McpError
+try:  # mcp 1.x
+    from mcp.shared.exceptions import McpError
+except ImportError:  # mcp 2.x 将 McpError 更名为 MCPError
+    from mcp.shared.exceptions import MCPError as McpError
 import mcp.types as types
 
 app = Server("index-advisor")
@@ -484,8 +487,10 @@ async def list_tools() -> list[types.Tool]:
 async def call_tool(name: str, arguments: dict) -> list[types.TextContent]:
     fn = _TOOLS.get(name)
     if not fn:
-        raise McpError(types.ErrorData(
-            code=-32602, message=f"未知工具 {name}"))
+        try:
+            raise McpError(code=-32602, message=f"未知工具 {name}")
+        except TypeError:  # 旧版 mcp 需要 ErrorData 对象
+            raise McpError(types.ErrorData(code=-32602, message=f"未知工具 {name}"))
     result = await fn(**(arguments or {}))
     return [result.content[0]]
 
